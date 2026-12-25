@@ -1,0 +1,5 @@
+Unmodified copy of src/amcpal and two data tables from:
+  G. Lambard and S. Joshi, "Knowing when active learning helps", Zenodo, 2026.
+  https://doi.org/10.5281/zenodo.22789941   (MIT licence, see LICENSE)
+Data tables: PV-Lab benchmarking set, https://github.com/PV-Lab/Benchmarking
+  Q. Liang et al., npj Computational Materials 7, 188 (2021). (MIT licence, see data/pvlab/LICENSE)

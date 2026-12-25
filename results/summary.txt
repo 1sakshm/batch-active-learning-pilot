@@ -1,0 +1,147 @@
+original-code fallbacks: 0
+
+== reproduction ==
+             dataset init  archived  arch_lo  arch_hi  reproduced  rep_lo  rep_hi  random_same_seeds  logei_same_seeds  logei_mean_abs_diff  logei_max_abs_diff
+pvlab_crossed_barrel   2d    -1.477   -2.114  -0.7789      -1.477  -2.114 -0.7789                 64                64            1.674e-16           1.776e-15
+pvlab_crossed_barrel   4d    -1.745   -2.423    -1.09      -1.745  -2.423   -1.09                 64                64            9.059e-17           8.882e-16
+          pvlab_p3ht   2d    -2.315   -3.245   -1.481      -2.315  -3.245  -1.481                 64                64            6.939e-17           8.882e-16
+          pvlab_p3ht   4d    -3.412   -4.147   -2.729      -3.412  -4.147  -2.729                 64                64            5.985e-17           4.441e-16
+
+== auc_vs_random ==
+             dataset init    method  q  mean  random_mean  mean_diff  ci_lo    ci_hi  n  better  worse  tied  wilcoxon_p
+pvlab_crossed_barrel   2d     logei  1  5.25        6.728     -1.477 -2.114  -0.7789 64      46     15     3    2.59e-05
+pvlab_crossed_barrel   2d       top  4 6.133        7.044    -0.9108 -1.638  -0.1845 64      41     18     5    0.004515
+pvlab_crossed_barrel   2d local_pen  4 6.286        7.044     -0.758 -1.463 -0.02378 64      42     20     2     0.01053
+pvlab_crossed_barrel   2d  joint_ei  4 5.395        7.044     -1.649 -2.356  -0.8967 64      48     14     2   5.436e-05
+pvlab_crossed_barrel   4d     logei  1  4.19        5.935     -1.745 -2.423    -1.09 64      42     16     6   2.935e-05
+pvlab_crossed_barrel   4d       top  4 4.855        6.118     -1.263 -1.952  -0.5151 64      42     16     6   0.0002764
+pvlab_crossed_barrel   4d local_pen  4 4.708        6.118      -1.41 -2.103  -0.6614 64      46     12     6   4.673e-05
+pvlab_crossed_barrel   4d  joint_ei  4 4.567        6.118     -1.551 -2.309  -0.7462 64      44     15     5    7.18e-05
+          pvlab_p3ht   2d     logei  1 4.211        6.526     -2.315 -3.245   -1.481 64      51     13     0   4.629e-06
+          pvlab_p3ht   2d       top  4 5.828        7.213     -1.385 -2.254  -0.5499 64      42     22     0    0.003399
+          pvlab_p3ht   2d local_pen  4 5.553        7.213      -1.66 -2.444  -0.8999 64      43     21     0   0.0002476
+          pvlab_p3ht   2d  joint_ei  4 5.352        7.213     -1.861 -2.672   -1.078 64      50     14     0   1.607e-05
+          pvlab_p3ht   4d     logei  1 3.018         6.43     -3.412 -4.147   -2.729 64      57      7     0   3.915e-11
+          pvlab_p3ht   4d       top  4 4.241        7.068     -2.827 -3.532    -2.14 64      55      8     1   9.215e-10
+          pvlab_p3ht   4d local_pen  4 4.262        7.068     -2.806 -3.453   -2.201 64      58      6     0   1.554e-10
+          pvlab_p3ht   4d  joint_ei  4 3.654        7.068     -3.413 -4.094   -2.758 64      57      7     0   1.647e-11
+
+== primary_contrasts ==
+             dataset init        contrast  sd_diff  mean_diff   ci_lo   ci_hi  n  better  worse  tied  wilcoxon_p    holm_p
+pvlab_crossed_barrel   2d local_pen - top    1.264     0.1528  -0.176  0.4479 64      20     24    20      0.3588         1
+pvlab_crossed_barrel   2d  joint_ei - top     2.47    -0.7379  -1.309 -0.1143 64      39     17     8    0.001768   0.01154
+pvlab_crossed_barrel   4d local_pen - top    1.043    -0.1478 -0.4087 0.09268 64      19     15    30      0.3239         1
+pvlab_crossed_barrel   4d  joint_ei - top    2.238    -0.2887 -0.8116  0.2459 64      32     23     9      0.2619         1
+          pvlab_p3ht   2d local_pen - top     1.44    -0.2751 -0.6516 0.06824 64      28     30     6      0.3681         1
+          pvlab_p3ht   2d  joint_ei - top    2.333    -0.4756  -1.043  0.1127 64      38     26     0     0.01995   0.09976
+          pvlab_p3ht   4d local_pen - top    1.265    0.02164 -0.3147  0.2964 64      13     41    10    0.001649   0.01154
+          pvlab_p3ht   4d  joint_ei - top    1.122    -0.5862 -0.8686  -0.308 64      50     14     0   8.562e-06 6.849e-05
+
+== auc_q4_minus_q1 ==
+             dataset init    method  mean_diff    ci_lo  ci_hi  n  better  worse  tied  wilcoxon_p
+pvlab_crossed_barrel   2d       top     0.8829   0.3868  1.362 64      16     45     3   0.0005314
+pvlab_crossed_barrel   2d local_pen      1.036   0.5273  1.542 64      17     45     2   0.0002443
+pvlab_crossed_barrel   2d  joint_ei     0.1449  -0.3855 0.7109 64      27     35     2      0.8541
+pvlab_crossed_barrel   2d    random     0.3163   0.2427 0.3919 64       0     47    17   7.581e-11
+pvlab_crossed_barrel   4d       top     0.6654  0.04965  1.252 64      25     35     4     0.08086
+pvlab_crossed_barrel   4d local_pen     0.5177 -0.08258    1.1 64      24     35     5      0.0814
+pvlab_crossed_barrel   4d  joint_ei     0.3768  -0.2001 0.9154 64      22     37     5      0.0912
+pvlab_crossed_barrel   4d    random     0.1832   0.1232 0.2425 64       0     41    23   6.272e-10
+          pvlab_p3ht   2d       top      1.617    1.105  2.168 64       7     57     0   1.366e-07
+          pvlab_p3ht   2d local_pen      1.342   0.8606  1.841 64      12     52     0   3.465e-06
+          pvlab_p3ht   2d  joint_ei      1.141   0.6631  1.692 64      13     51     0   1.339e-05
+          pvlab_p3ht   2d    random      0.687   0.5764 0.7936 64       0     59     5   4.951e-12
+          pvlab_p3ht   4d       top      1.222   0.8985  1.562 64       6     58     0   2.651e-09
+          pvlab_p3ht   4d local_pen      1.244   0.9338  1.552 64       9     55     0   5.275e-09
+          pvlab_p3ht   4d  joint_ei     0.6362   0.3194  0.944 64      20     44     0   0.0003208
+          pvlab_p3ht   4d    random      0.638   0.5346 0.7421 64       0     60     4    4.43e-12
+
+== sensitivity_each_vs_random ==
+             dataset init    method  q  mean  random_mean  mean_diff  ci_lo    ci_hi  n  better  worse  tied  wilcoxon_p
+pvlab_crossed_barrel   2d     logei  1  5.25        6.728     -1.477 -2.114  -0.7789 64      46     15     3    2.59e-05
+pvlab_crossed_barrel   2d       top  4 5.758        6.728    -0.9694 -1.724  -0.2217 64      41     18     5    0.003281
+pvlab_crossed_barrel   2d local_pen  4 5.913        6.728    -0.8142 -1.553 -0.04098 64      43     19     2    0.007397
+pvlab_crossed_barrel   2d  joint_ei  4 5.014        6.728     -1.713  -2.44  -0.9335 64      49     13     2   5.437e-05
+pvlab_crossed_barrel   4d     logei  1  4.19        5.935     -1.745 -2.423    -1.09 64      42     16     6   2.935e-05
+pvlab_crossed_barrel   4d       top  4 4.584        5.935      -1.35 -2.082  -0.5714 64      44     14     6   0.0001464
+pvlab_crossed_barrel   4d local_pen  4 4.424        5.935     -1.511 -2.262  -0.7165 64      46     12     6   3.602e-05
+pvlab_crossed_barrel   4d  joint_ei  4 4.284        5.935     -1.651 -2.469  -0.7948 64      46     13     5   5.567e-05
+          pvlab_p3ht   2d     logei  1 4.211        6.526     -2.315 -3.245   -1.481 64      51     13     0   4.629e-06
+          pvlab_p3ht   2d       top  4 4.806        6.526      -1.72 -2.658  -0.8251 64      43     21     0   0.0005874
+          pvlab_p3ht   2d local_pen  4 4.577        6.526      -1.95 -2.796   -1.142 64      43     21     0   0.0001079
+          pvlab_p3ht   2d  joint_ei  4 4.421        6.526     -2.105 -2.993   -1.267 64      49     15     0   1.016e-05
+          pvlab_p3ht   4d     logei  1 3.018         6.43     -3.412 -4.147   -2.729 64      57      7     0   3.915e-11
+          pvlab_p3ht   4d       top  4 3.373         6.43     -3.057 -3.789    -2.37 64      55      9     0   4.031e-10
+          pvlab_p3ht   4d local_pen  4 3.406         6.43     -3.023 -3.688   -2.393 64      59      5     0   4.904e-11
+          pvlab_p3ht   4d  joint_ei  4 2.791         6.43     -3.639 -4.352   -2.949 64      57      7     0   1.806e-11
+
+== sensitivity_each_contrasts ==
+             dataset init        contrast  sd_diff  mean_diff   ci_lo   ci_hi  n  better  worse  tied  wilcoxon_p    holm_p
+pvlab_crossed_barrel   2d local_pen - top    1.336     0.1552 -0.1912  0.4675 64      23     25    16      0.3955    0.9723
+pvlab_crossed_barrel   2d  joint_ei - top    2.541    -0.7438  -1.316 -0.1162 64      42     15     7   0.0009233  0.006463
+pvlab_crossed_barrel   4d local_pen - top    1.074    -0.1605 -0.4356  0.0888 64      20     15    29      0.2773    0.9723
+pvlab_crossed_barrel   4d  joint_ei - top    2.299    -0.3005 -0.8334  0.2343 64      34     25     5      0.2431    0.9723
+          pvlab_p3ht   2d local_pen - top      1.4      -0.23 -0.5846 0.08775 64      29     33     2      0.4559    0.9723
+          pvlab_p3ht   2d  joint_ei - top    2.288    -0.3853  -0.927   0.187 64      37     27     0     0.02551    0.1275
+          pvlab_p3ht   4d local_pen - top     1.13    0.03381 -0.2574  0.2773 64      19     42     3     0.01104   0.06621
+          pvlab_p3ht   4d  joint_ei - top     1.04    -0.5819 -0.8439  -0.318 64      49     15     0   1.339e-05 0.0001072
+
+== final_regret_vs_random ==
+             dataset init    method  q    mean  random_mean  mean_diff    ci_lo    ci_hi  n  better  worse  tied  wilcoxon_p
+pvlab_crossed_barrel   2d     logei  1 0.09059       0.1581   -0.06747 -0.09399 -0.04132 64      46     13     5   2.124e-05
+pvlab_crossed_barrel   2d       top  4  0.1114       0.1581   -0.04666 -0.07272 -0.01837 64      45     14     5   0.0004616
+pvlab_crossed_barrel   2d local_pen  4  0.1062       0.1581   -0.05181 -0.08007 -0.02376 64      47     14     3   0.0002345
+pvlab_crossed_barrel   2d  joint_ei  4 0.08632       0.1581   -0.07174 -0.09692 -0.04549 64      49     11     4   2.076e-06
+pvlab_crossed_barrel   4d     logei  1 0.07403       0.1556   -0.08153  -0.1055  -0.0569 64      47      9     8   2.967e-07
+pvlab_crossed_barrel   4d       top  4 0.09177       0.1556   -0.06379 -0.09016 -0.03621 64      46     11     7   2.593e-05
+pvlab_crossed_barrel   4d local_pen  4   0.091       0.1556   -0.06456 -0.09205 -0.03548 64      46     11     7   2.876e-05
+pvlab_crossed_barrel   4d  joint_ei  4 0.07952       0.1556   -0.07604   -0.104 -0.04552 64      45     10     9   1.317e-05
+          pvlab_p3ht   2d     logei  1 0.07498        0.116   -0.04101 -0.06131 -0.02166 64      44     11     9   0.0004579
+          pvlab_p3ht   2d       top  4 0.07634        0.116   -0.03964 -0.06007 -0.01965 64      44     12     8   0.0006146
+          pvlab_p3ht   2d local_pen  4 0.07117        0.116   -0.04482 -0.06472 -0.02605 64      44      9    11   5.315e-05
+          pvlab_p3ht   2d  joint_ei  4 0.03603        0.116   -0.07995  -0.1061 -0.05568 64      49      7     8   8.434e-08
+          pvlab_p3ht   4d     logei  1 0.04194       0.1186   -0.07666  -0.0982 -0.05387 64      49      6     9   2.203e-08
+          pvlab_p3ht   4d       top  4 0.05397       0.1186   -0.06463 -0.08458 -0.04419 64      46      6    12   1.259e-07
+          pvlab_p3ht   4d local_pen  4 0.07244       0.1186   -0.04616 -0.06465 -0.02655 64      44      9    11   1.608e-05
+          pvlab_p3ht   4d  joint_ei  4 0.01621       0.1186    -0.1024  -0.1218 -0.08201 64      51      1    12   5.078e-11
+
+== final_regret_contrasts ==
+             dataset init        contrast  sd_diff  mean_diff    ci_lo     ci_hi  n  better  worse  tied  wilcoxon_p    holm_p
+pvlab_crossed_barrel   2d local_pen - top  0.06409  -0.005155 -0.02127  0.009866 64      17     16    31      0.7114         1
+pvlab_crossed_barrel   2d  joint_ei - top  0.09383   -0.02508 -0.04714 -0.003044 64      33     16    15     0.01875   0.09376
+pvlab_crossed_barrel   4d local_pen - top   0.0552  -0.000768 -0.01351   0.01245 64      14     12    38      0.6951         1
+pvlab_crossed_barrel   4d  joint_ei - top  0.08448   -0.01225 -0.03297  0.007119 64      24     20    20      0.3677         1
+          pvlab_p3ht   2d local_pen - top  0.03247  -0.005177 -0.01417  0.002542 64       5      2    57      0.2518         1
+          pvlab_p3ht   2d  joint_ei - top  0.07116   -0.04031 -0.05465  -0.02252 64      38      2    24   1.647e-08 1.318e-07
+          pvlab_p3ht   4d local_pen - top  0.04206    0.01847 0.008303   0.02864 64       2     17    45   0.0007576  0.004546
+          pvlab_p3ht   4d  joint_ei - top  0.04768   -0.03776 -0.04888  -0.02596 64      32      4    28   1.086e-06 7.603e-06
+
+== batch_similarity ==
+             dataset init    method  mean_pairwise_dist  ci_lo  ci_hi  first_round  last_round  min_pairwise_dist  pool_median_nearest_neighbour  share_batches_with_neighbour_pair
+pvlab_crossed_barrel   2d    random              0.9696 0.9573 0.9812       0.9846      0.9893              0.567                         0.1601                            0.03125
+pvlab_crossed_barrel   2d       top               0.503 0.4834 0.5221       0.4053      0.6072             0.2244                         0.1601                             0.4609
+pvlab_crossed_barrel   2d local_pen              0.5809 0.5563 0.6065       0.4676      0.7168             0.2886                         0.1601                             0.2793
+pvlab_crossed_barrel   2d  joint_ei              0.6931 0.6662 0.7204       0.7248      0.7451             0.3266                         0.1601                             0.2676
+pvlab_crossed_barrel   4d    random              0.9714 0.9606 0.9817       0.9882      0.9887             0.5732                         0.1601                             0.0332
+pvlab_crossed_barrel   4d       top              0.5524 0.5309 0.5734       0.3965      0.6858             0.2394                         0.1601                             0.4512
+pvlab_crossed_barrel   4d local_pen              0.6182 0.5922 0.6456       0.4123      0.7578             0.2996                         0.1601                             0.3125
+pvlab_crossed_barrel   4d  joint_ei              0.6831 0.6598 0.7055       0.6245      0.7216             0.3019                         0.1601                             0.3438
+          pvlab_p3ht   2d    random               0.617 0.5992 0.6353       0.6362      0.6237             0.1626                        0.02935                            0.05273
+          pvlab_p3ht   2d       top              0.3867 0.3649 0.4067       0.2182       0.376            0.05151                        0.02935                             0.5723
+          pvlab_p3ht   2d local_pen               0.626 0.5997 0.6539       0.2793      0.7467             0.2062                        0.02935                             0.1543
+          pvlab_p3ht   2d  joint_ei              0.5166 0.4968 0.5351        0.516      0.4561             0.1215                        0.02935                             0.1426
+          pvlab_p3ht   4d    random              0.5966 0.5802 0.6122       0.6008      0.6458             0.1392                        0.02935                            0.06445
+          pvlab_p3ht   4d       top              0.3813 0.3632 0.3995       0.1528      0.3451            0.04792                        0.02935                             0.6328
+          pvlab_p3ht   4d local_pen              0.6493 0.6277 0.6706        0.343      0.7304             0.2234                        0.02935                             0.1328
+          pvlab_p3ht   4d  joint_ei              0.4907 0.4755 0.5059       0.4357      0.5268            0.08765                        0.02935                             0.2129
+
+== pick_overlap ==
+             dataset init             pair  shared_first_batch_of_4  shared_of_32
+pvlab_crossed_barrel   2d local_pen vs top                    3.438         16.64
+pvlab_crossed_barrel   2d  joint_ei vs top                    1.594         9.391
+pvlab_crossed_barrel   4d local_pen vs top                    3.797         21.14
+pvlab_crossed_barrel   4d  joint_ei vs top                    2.078         10.75
+          pvlab_p3ht   2d local_pen vs top                    3.188         21.86
+          pvlab_p3ht   2d  joint_ei vs top                    1.906         18.27
+          pvlab_p3ht   4d local_pen vs top                    2.734         24.81
+          pvlab_p3ht   4d  joint_ei vs top                     1.75         20.52

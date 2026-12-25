@@ -1,0 +1,9 @@
+dataset,init,pair,shared_first_batch_of_4,shared_of_32
+pvlab_crossed_barrel,2d,local_pen vs top,3.4375,16.640625
+pvlab_crossed_barrel,2d,joint_ei vs top,1.59375,9.390625
+pvlab_crossed_barrel,4d,local_pen vs top,3.796875,21.140625
+pvlab_crossed_barrel,4d,joint_ei vs top,2.078125,10.75
+pvlab_p3ht,2d,local_pen vs top,3.1875,21.859375
+pvlab_p3ht,2d,joint_ei vs top,1.90625,18.265625
+pvlab_p3ht,4d,local_pen vs top,2.734375,24.8125
+pvlab_p3ht,4d,joint_ei vs top,1.75,20.515625

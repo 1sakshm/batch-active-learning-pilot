@@ -1,0 +1,14 @@
+{
+  "kind": "public_experimental_tables",
+  "public": true,
+  "source": "https://github.com/PV-Lab/Benchmarking (MIT licence)",
+  "citation": "Liang et al., npj Comput. Mater. 7, 188 (2021)",
+  "files": {
+    "Crossed_barrel_dataset.csv": "2c01f875f3c210e986ca6142bf20f417884c2ad7d6f008c2fc574b44a3d5f606",
+    "P3HT_dataset.csv": "db33eeb63e3f09ebeb3c1985c14b39e4284668b3ed1fc6a23d17998c21a45dde",
+    "AgNP_dataset.csv": "d25ec6fbb178bbb1b58350ff1c933034b409cdced4f9b20f7d7be61ffaed0d08",
+    "Perovskite_dataset.csv": "9e9c5c2c698902ae17ba5e8f037c7f10d5889c02a419fe3897e4724f805263b9",
+    "AutoAM_dataset.csv": "01ec270fcaae908ff8bea85b420c4cc7c4b0cddff6f6e63fe1b156082fd266b6",
+    "LICENSE": "2045a6cac69a625ac167863970abc537c449ccfda930472909ee7055b956edc8"
+  }
+}

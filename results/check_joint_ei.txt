@@ -1,0 +1,4 @@
+pvlab_crossed_barrel 2d: same first pick 1.00, exact EI of MC pick / best EI: mean 1.000 min 1.000, rank correlation 0.979
+pvlab_crossed_barrel 4d: same first pick 1.00, exact EI of MC pick / best EI: mean 1.000 min 1.000, rank correlation 0.949
+pvlab_p3ht 2d: same first pick 1.00, exact EI of MC pick / best EI: mean 1.000 min 1.000, rank correlation 0.954
+pvlab_p3ht 4d: same first pick 1.00, exact EI of MC pick / best EI: mean 1.000 min 1.000, rank correlation 0.967
